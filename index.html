@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title></title><link href="static/css/bulma.min.css" rel="stylesheet"/><link href="static/css/bulma-carousel.min.css" rel="stylesheet"/><link href="static/css/index.css" rel="stylesheet"/><link href="static/css/template.css" rel="stylesheet"/><script defer="" src="content.js"></script><script defer="" src="static/js/bulma-carousel.min.js"></script><script defer="" src="app.js"></script><script defer="" src="static/js/fontawesome.all.min.js"></script></head>
+<body id="top">
+<nav aria-label="main navigation" class="navbar" role="navigation">
+<div class="navbar-brand">
+<a aria-expanded="false" aria-label="menu" class="navbar-burger" role="button" tabindex="0">
+<span aria-hidden="true"></span>
+<span aria-hidden="true"></span>
+<span aria-hidden="true"></span>
+</a>
+</div>
+<div class="navbar-menu">
+<div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+<a class="navbar-item" href="http://fungraph.inria.fr" id="home">
+<span class="icon">
+<i class="fas fa-home"></i>
+</span>
+</a>
+<div class="navbar-item has-dropdown is-hoverable">
+<button aria-expanded="false" class="navbar-link" data-slot="navigationLabel"></button>
+<div class="navbar-dropdown" data-slot="navigation"></div>
+</div>
+</div>
+</div>
+</nav>
+<section class="hero">
+<div class="hero-body">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column has-text-centered">
+<h1 class="title is-1 publication-title" data-slot="title"></h1>
+<h1 data-slot="venue" style="font-size:1.5rem"></h1>
+<div class="is-size-5 publication-authors" data-slot="authors"></div>
+<div class="is-size-5 publication-authors" data-slot="authorNote"></div>
+<div class="is-size-5 publication-authors" data-slot="affiliations"></div>
+<div class="is-size-5 publication-authors" data-slot="logos"></div>
+<div class="column has-text-centered">
+<div class="publication-links" data-slot="resources"></div>
+</div>
+<div class="is-size-5 publication-authors" data-slot="groupLogo"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="hero is-light is-small">
+<div class="hero-body">
+<div class="container">
+<div class="carousel results-carousel" data-slot="videos" id="results-carousel"></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<div class="columns is-centered has-text-centered">
+<div class="column is-four-fifths">
+<h2 class="title is-3" data-slot="abstractHeading"></h2>
+<div class="content has-text-justified" data-slot="abstractHtml"></div>
+<div class="columns is-centered has-text-centered">
+<div class="column is-four-fifths">
+<h2 class="title is-3" data-slot="videoHeading"></h2>
+<div class="publication-video" data-slot="mainVideo"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<h2 class="title is-3" data-slot="evaluationHeading"></h2>
+<div class="content has-text-justified" data-slot="evaluationHtml"></div>
+<div class="columns is-centered" data-slot="charts"></div>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<h2 class="title is-3" data-slot="comparisonHeading"></h2>
+<div class="content has-text-justified">
+<p>
+</p>
+</div>
+<div class="comparison-grid" data-slot="comparisons"></div>
+</div>
+</section>
+<section class="section" id="BibTeX">
+<div class="container is-max-desktop content">
+<h2 class="title" data-slot="citationHeading"></h2>
+<pre><code data-slot="citation"></code></pre>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<h2 class="title is-3" data-slot="fundingHeading"></h2>
+<img id="funding-logo"/>
+<p data-slot="fundingHtml"></p>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column is-full-width">
+<h2 class="title is-3" data-slot="referencesHeading"></h2>
+<div class="content has-text-justified" data-slot="references"></div>
+</div>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="container">
+<div class="content has-text-centered" data-slot="footerLinks"></div>
+<div class="columns is-centered">
+<div class="column is-8">
+<div class="content">
+<p data-slot="footerHtml"></p>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>
