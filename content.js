@@ -2,8 +2,7 @@
 window.projectContent = {
   "lang": "en",
   "pageTitle": "Polygonal Summed-Area Tables for Constant-Time Region Accumulation",
-  "title": "Polygonal Summed-Area Tables for Constant-Time <br/> Region Accumulationg",
-  "venue": "IEEE Transactions on Visualization and Computer Graphics",
+  "title": "Polygonal Summed-Area Tables for Constant-Time <br/> Region Accumulation",
   "authors": [
     {
       "label": "Liuye Zhao",
@@ -43,7 +42,6 @@ window.projectContent = {
   "videos": [],
   "abstractHeading": "Abstract",
   "methodHeading": "Method",
-  "methodHtml": "<p></p>",
   "evaluationHtml": "<p>We evaluate our method on three widely used high-quality image datasets: <em>DIV2K</em> [Agustsson and Timofte 2017], <em>Urban100</em> [Huang et al. 2015], and <em>Kodak</em> [Eastman Kodak 1999]. For runtime evaluation, test images are center cropped to fixed resolutions of 1080p and 720p to ensure consistent time comparisons. Images with resolutions smaller than the target size are excluded. In total, the optimization set contains 885 images, and the evaluation set consists of 115 images at 1080p and 139 images at 720p.</p>",
   "resultsVideoHeading": "Results Video",
   "citationHeading": "BibTeX",
