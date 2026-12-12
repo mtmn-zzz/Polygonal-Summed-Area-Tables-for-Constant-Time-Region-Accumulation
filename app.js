@@ -78,19 +78,12 @@
   }
 
   const render = {
-    navigation(node, items) {
-      for (const item of items) {
-        const a = anchor(item, "navbar-item");
-        a.textContent = item.label;
-        node.append(a);
-      }
-    },
     authors(node, items) {
       for (const item of items) {
         const span = element("span", "author-block");
-        const a = anchor(item);
-        a.textContent = item.label;
-        span.append(a, element("sup", "", item.mark));
+        const name = item.url ? anchor(item) : element("span");
+        name.textContent = item.label;
+        span.append(name, element("sup", "", item.mark));
         node.append(span);
       }
     },
@@ -165,37 +158,23 @@
     if (render[key]) render[key](node, data[key]);
     else node.innerHTML = data[key]; // Rich text from the local author's configuration.
   }
-  const home = document.querySelector("#home");
-  home.href = data.home.url;
-  home.setAttribute("aria-label", data.home.label);
-  const fund = document.querySelector("#funding-logo");
-  fund.src = data.fundingLogo.src;
-  fund.alt = data.fundingLogo.label;
 
-  const burger = document.querySelector(".navbar-burger");
-  const menu = document.querySelector(".navbar-menu");
-  const trigger = document.querySelector(".navbar-link");
-  const dropdown = trigger.parentElement;
-  burger.setAttribute("aria-label", data.menuLabel);
-  function toggleMenu() {
-    const open = menu.classList.toggle("is-active");
-    burger.classList.toggle("is-active", open);
-    burger.setAttribute("aria-expanded", String(open));
+
+  const showcase = document.querySelector("#comparison-showcase");
+  if (showcase) {
+    const slides = [...showcase.querySelectorAll(".comparison-slide")];
+    const position = showcase.querySelector(".comparison-showcase-position");
+    let current = 0;
+    function step(direction) {
+      slides[current].hidden = true;
+      current = (current + direction + slides.length) % slides.length;
+      slides[current].hidden = false;
+      position.textContent = (current + 1) + " / " + slides.length;
+    }
+    showcase.querySelector(".comparison-previous").addEventListener("click", () => step(-1));
+    showcase.querySelector(".comparison-next").addEventListener("click", () => step(1));
   }
-  burger.addEventListener("click", toggleMenu);
-  burger.addEventListener("keydown", event => {
-    if (["Enter", " "].includes(event.key)) { event.preventDefault(); toggleMenu(); }
-  });
-  dropdown.classList.remove("is-hoverable");
-  function openDropdown(open) {
-    dropdown.classList.toggle("is-active", open);
-    trigger.setAttribute("aria-expanded", String(open));
-  }
-  trigger.addEventListener("click", () => openDropdown(!dropdown.classList.contains("is-active")));
-  dropdown.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") openDropdown(true); });
-  dropdown.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") openDropdown(false); });
-  document.addEventListener("click", e => { if (!dropdown.contains(e.target)) openDropdown(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") openDropdown(false); });
+
   if (data.videos.length > 1) {
     bulmaCarousel.attach(".carousel", {slidesToScroll:1, slidesToShow:Math.min(3,data.videos.length), loop:true, infinite:true, autoplay:false});
   }

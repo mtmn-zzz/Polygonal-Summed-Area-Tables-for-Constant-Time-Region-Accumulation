@@ -1,30 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title></title><link href="static/css/bulma.min.css" rel="stylesheet"/><link href="static/css/bulma-carousel.min.css" rel="stylesheet"/><link href="static/css/index.css" rel="stylesheet"/><link href="static/css/template.css" rel="stylesheet"/><script defer="" src="content.js"></script><script defer="" src="static/js/bulma-carousel.min.js"></script><script defer="" src="app.js"></script><script defer="" src="static/js/fontawesome.all.min.js"></script></head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title></title><link href="static/css/bulma.min.css" rel="stylesheet"/><link href="static/css/bulma-carousel.min.css" rel="stylesheet"/><link href="static/css/index.css" rel="stylesheet"/><link href="static/css/template.css?v=3" rel="stylesheet"/><script defer="" src="content.js?v=8"></script><script defer="" src="static/js/bulma-carousel.min.js"></script><script defer="" src="app.js?v=6"></script><script defer="" src="static/js/fontawesome.all.min.js"></script>
+<style>
+  #top-video-section:has(#results-carousel:empty) { display: none; }
+  .hero:has(+ #top-video-section #results-carousel:empty) > .hero-body { padding-bottom: 1rem; }
+  #top-video-section:has(#results-carousel:empty) + .section { padding-top: 1rem; }
+</style>
+<link href="static/css/evaluation.css?v=4" rel="stylesheet">
+<script defer src="static/js/evaluation.js?v=3"></script>
+</head>
 <body id="top">
-<nav aria-label="main navigation" class="navbar" role="navigation">
-<div class="navbar-brand">
-<a aria-expanded="false" aria-label="menu" class="navbar-burger" role="button" tabindex="0">
-<span aria-hidden="true"></span>
-<span aria-hidden="true"></span>
-<span aria-hidden="true"></span>
-</a>
-</div>
-<div class="navbar-menu">
-<div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-<a class="navbar-item" href="http://fungraph.inria.fr" id="home">
-<span class="icon">
-<i class="fas fa-home"></i>
-</span>
-</a>
-<div class="navbar-item has-dropdown is-hoverable">
-<button aria-expanded="false" class="navbar-link" data-slot="navigationLabel"></button>
-<div class="navbar-dropdown" data-slot="navigation"></div>
-</div>
-</div>
-</div>
-</nav>
 <section class="hero">
 <div class="hero-body">
 <div class="container is-max-desktop">
@@ -36,19 +22,29 @@
 <div class="is-size-5 publication-authors" data-slot="authorNote"></div>
 <div class="is-size-5 publication-authors" data-slot="affiliations"></div>
 <div class="is-size-5 publication-authors" data-slot="logos"></div>
-<div class="column has-text-centered">
-<div class="publication-links" data-slot="resources"></div>
-</div>
-<div class="is-size-5 publication-authors" data-slot="groupLogo"></div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section class="hero is-light is-small">
+<section class="hero is-light is-small" id="top-video-section">
 <div class="hero-body">
 <div class="container">
 <div class="carousel results-carousel" data-slot="videos" id="results-carousel"></div>
+</div>
+</div>
+</section>
+<section class="section comparison-showcase" aria-label="Visual results">
+<div class="container is-max-desktop">
+<div class="comparison-showcase-controls" id="comparison-showcase">
+<button class="button is-rounded comparison-previous" type="button" aria-label="Previous comparison" aria-controls="comparison-slides"><span aria-hidden="true">‹</span></button>
+<div class="comparison-showcase-slides" id="comparison-slides">
+<figure class="comparison-slide"><figcaption>Comparison of mean filtering methods</figcaption><img src="content/images/slide-6.png" width="2234" height="540" alt="Circular mean filtering comparison on a night scene"></figure>
+<figure class="comparison-slide" hidden><figcaption>Comparison of Gaussian blur approximation methods</figcaption><img src="content/images/slide-8.png" width="2239" height="525" alt="Gaussian blur comparison on fireworks at two scales"></figure>
+
+</div>
+<button class="button is-rounded comparison-next" type="button" aria-label="Next comparison" aria-controls="comparison-slides"><span aria-hidden="true">›</span></button>
+<p class="comparison-showcase-position" aria-live="polite" aria-atomic="true">1 / 2</p>
 </div>
 </div>
 </section>
@@ -60,7 +56,30 @@
 <div class="content has-text-justified" data-slot="abstractHtml"></div>
 <div class="columns is-centered has-text-centered">
 <div class="column is-four-fifths">
-<h2 class="title is-3" data-slot="videoHeading"></h2>
+<h2 class="title is-3" data-slot="methodHeading"></h2>
+<figure class="mb-5"><img src="content/images/psat-overview.png?v=ppt" width="522" height="506" style="height:auto" alt="PSAT overview comparing rectangular and polygonal queries, with circular mean and Gaussian blur examples and runtime plots"></figure>
+<div class="content has-text-justified" data-slot="methodHtml"></div>
+<figure><img src="content/images/psat-method.png?v=ppt" alt="PSAT examples showing directional prefix sums, finite differences, and sampling for parallelogram and hexagonal regions"></figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section evaluation" id="evaluation" aria-labelledby="evaluation-heading">
+<div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths"><header><h2 class="title is-3" id="evaluation-heading">Evaluation</h2></header>
+<div class="content has-text-justified" data-slot="evaluationHtml"></div>
+<section aria-labelledby="runtime-title"><div class="section-head"><div><h3 id="runtime-title">Runtime by filter scale</h3></div><div class="toolbar"><div class="control">Resolution <div id="line-resolution" class="seg"></div></div><div class="control">Y-axis <div id="line-axis" class="seg"></div></div></div></div><div class="grid" id="line-grid"></div></section>
+<section aria-labelledby="quality-title"><div class="section-head"><div><h3 id="quality-title">Speed–quality trade-off</h3></div><div class="toolbar"><div class="control">Resolution <div id="scatter-resolution" class="seg"></div></div><div class="control">X-axis <div id="scatter-axis" class="seg"></div></div></div></div><div class="grid" id="scatter-grid"></div></section>
+</div></div></div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" data-slot="resultsVideoHeading"></h2>
+<div class="columns is-centered">
+<div class="column is-four-fifths">
+<div class="columns is-centered">
+<div class="column is-four-fifths">
 <div class="publication-video" data-slot="mainVideo"></div>
 </div>
 </div>
@@ -68,34 +87,10 @@
 </div>
 </div>
 </section>
-<section class="section">
-<div class="container is-max-desktop">
-<h2 class="title is-3" data-slot="evaluationHeading"></h2>
-<div class="content has-text-justified" data-slot="evaluationHtml"></div>
-<div class="columns is-centered" data-slot="charts"></div>
-</div>
-</section>
-<section class="section">
-<div class="container is-max-desktop">
-<h2 class="title is-3" data-slot="comparisonHeading"></h2>
-<div class="content has-text-justified">
-<p>
-</p>
-</div>
-<div class="comparison-grid" data-slot="comparisons"></div>
-</div>
-</section>
 <section class="section" id="BibTeX">
 <div class="container is-max-desktop content">
 <h2 class="title" data-slot="citationHeading"></h2>
 <pre><code data-slot="citation"></code></pre>
-</div>
-</section>
-<section class="section">
-<div class="container is-max-desktop">
-<h2 class="title is-3" data-slot="fundingHeading"></h2>
-<img id="funding-logo"/>
-<p data-slot="fundingHtml"></p>
 </div>
 </section>
 <section class="section">
@@ -110,7 +105,6 @@
 </section>
 <footer class="footer">
 <div class="container">
-<div class="content has-text-centered" data-slot="footerLinks"></div>
 <div class="columns is-centered">
 <div class="column is-8">
 <div class="content">
